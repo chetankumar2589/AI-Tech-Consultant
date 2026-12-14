@@ -1,0 +1,15 @@
+.env
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.egg-info/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+data/knowledge_articles.json
+data/knowledge_sync_state.json
+data/human_tasks.json
+data/current_sow.json

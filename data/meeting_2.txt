@@ -1,0 +1,10 @@
+Follow-up scope call — 2026-11-19
+Attendees: Alex Rivera (client, LocalLoop Directory), Priya Shah (consultant)
+
+Alex clarified the member profile fields: keep business name, service categories, service area, phone, email, website, short description, and up to five photos. Remove the previously discussed availability field; members do not maintain reliable schedules and the field would quickly become stale.
+
+Add a custom CRM sync to the requested work. On a new paid membership or a profile update, send the agreed member and subscription fields to LocalLoop's CRM through its API. Alex will provide API documentation and a test account. The sync should report failures for staff review rather than silently dropping updates.
+
+Search improvements remain in scope, including location and category filtering and improved relevance. Payment setup remains in scope for recurring subscriptions and receipts.
+
+Confirmed scope changes: add custom CRM sync; drop availability from member profiles. Priya to revise the estimate and note CRM access as a client dependency.

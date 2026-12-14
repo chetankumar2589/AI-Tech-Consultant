@@ -1,0 +1,10 @@
+Client discovery call — 2026-11-12
+Attendees: Alex Rivera (client, LocalLoop Directory), Priya Shah (consultant)
+
+Alex wants to improve the directory website because visitors struggle to find relevant businesses. Search should support better ranking and filters for location, service category, and availability. Search performance on mobile is a priority.
+
+The client also wants richer member profiles. Members should be able to describe their services, add photos, and provide contact details. Alex asked that profiles remain easy to update without a support ticket.
+
+Finally, LocalLoop needs payment setup for paid member subscriptions. Discussed checkout, recurring billing, receipts, and a way to handle failed payments. Alex will confirm which payment provider the organization already uses.
+
+Next steps: prepare an initial scope for search improvements, member profiles, and payment setup; confirm payment provider and current directory platform access.

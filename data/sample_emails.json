@@ -1,0 +1,110 @@
+[
+  {
+    "id": "email-001",
+    "from": "maya.chen@example.com",
+    "to": "support@listbright.example",
+    "subject": "How do I update our opening hours?",
+    "received_at": "2026-11-18T09:14:00Z",
+    "category": "how-to",
+    "body": "Hi ListBright team, our winter hours changed this week. I can edit the description on our profile, but I can't find where to update the hours shown beside our phone number. Could you point me to the right setting? Thanks, Maya"
+  },
+  {
+    "id": "email-002",
+    "from": "billing@northstarstudio.example",
+    "to": "support@listbright.example",
+    "subject": "Duplicate charge on November invoice",
+    "received_at": "2026-11-18T10:02:00Z",
+    "category": "billing",
+    "body": "Hello, our card statement shows two charges of $49 dated November 16, although the dashboard has just one invoice. Please check whether we were billed twice and refund the duplicate if so. Account: Northstar Studio, workspace NS-204."
+  },
+  {
+    "id": "email-003",
+    "from": "jordan@ridgeviewplumbing.example",
+    "to": "support@listbright.example",
+    "subject": "Can customers request a quote from our listing?",
+    "received_at": "2026-11-18T11:27:00Z",
+    "category": "feature-request",
+    "body": "We get a lot of visitors from our directory page. Is there a way to add a Request a Quote button so people can send project details without calling? If it's on your roadmap, could you share timing and whether it is included in our Pro plan?"
+  },
+  {
+    "id": "email-004",
+    "from": "elena@harborwellness.example",
+    "to": "support@listbright.example",
+    "subject": "Our profile disappeared from search",
+    "received_at": "2026-11-19T08:41:00Z",
+    "category": "complaint",
+    "body": "Our Harbor Wellness listing was visible yesterday, but searching our exact business name now returns nothing. We haven't changed the account or received a moderation notice. This is affecting new-client bookings, so please investigate urgently and let me know what happened."
+  },
+  {
+    "id": "email-005",
+    "from": "samir@oakandmain.example",
+    "to": "support@listbright.example",
+    "subject": "Following up on the logo upload issue",
+    "received_at": "2026-11-19T13:06:00Z",
+    "category": "follow-up",
+    "body": "Hi, I'm following up on ticket LB-5812. I tried the smaller PNG you recommended and the upload still ends with 'Something went wrong.' Could you confirm whether the team has been able to reproduce it? The image is 640 KB and 1200 by 800 pixels."
+  },
+  {
+    "id": "email-006",
+    "from": "accounts@littlefern.example",
+    "to": "support@listbright.example",
+    "subject": "Please cancel and refund our annual plan",
+    "received_at": "2026-11-20T15:22:00Z",
+    "category": "billing-refund",
+    "body": "We closed our second location and no longer need the directory subscription. The annual renewal for $360 went through this morning. Please cancel renewal and let us know if any unused portion can be refunded. Our account email is accounts@littlefern.example."
+  },
+  {
+    "id": "email-007",
+    "from": "tanya@brightpaththerapy.example",
+    "to": "support@listbright.example",
+    "subject": "How can I add another team member?",
+    "received_at": "2026-11-21T09:03:00Z",
+    "category": "how-to",
+    "body": "I manage our Bright Path Therapy page and want to invite our office coordinator so she can reply to reviews, but not change our billing plan. Is there a limited role for this? Please send the steps if available."
+  },
+  {
+    "id": "email-008",
+    "from": "devin@copperkettle.example",
+    "to": "support@listbright.example",
+    "subject": "Interested in a multi-location plan",
+    "received_at": "2026-11-21T14:49:00Z",
+    "category": "quote",
+    "body": "We're opening four Copper Kettle cafe locations next quarter and would like consistent listings managed from one account. Could someone quote a plan for four locations with review monitoring and priority support? Please include any onboarding fee and contract term."
+  },
+  {
+    "id": "email-009",
+    "from": "nina@evergreengardens.example",
+    "to": "support@listbright.example",
+    "subject": "Incorrect address still showing after edit",
+    "received_at": "2026-11-22T07:56:00Z",
+    "category": "complaint",
+    "body": "I updated Evergreen Gardens to 18 Pine Street two days ago and your dashboard shows the new address. The public listing and map pin still show our old location across town. Customers are arriving at the wrong place. Please sync the public page as soon as possible."
+  },
+  {
+    "id": "email-010",
+    "from": "omar@kineticrepair.example",
+    "to": "support@listbright.example",
+    "subject": "Can we export leads to a spreadsheet?",
+    "received_at": "2026-11-22T12:31:00Z",
+    "category": "feature-request",
+    "body": "We receive contact requests through our listing and want to review them in our weekly sales meeting. Is there a CSV export for lead submissions, ideally with the date, customer name, and message? If not, is an export planned?"
+  },
+  {
+    "id": "email-011",
+    "from": "peter@bluebirdlearning.example",
+    "to": "support@listbright.example",
+    "subject": "Re: Domain verification pending",
+    "received_at": "2026-11-23T16:18:00Z",
+    "category": "follow-up",
+    "body": "Thanks for the DNS instructions. Our IT provider added the TXT record yesterday, but the Bluebird Learning custom domain still says 'verification pending.' The record is visible in a public DNS lookup. Can you refresh verification or tell me how long propagation usually takes?"
+  },
+  {
+    "id": "email-012",
+    "from": "grace@stonebridgelegal.example",
+    "to": "support@listbright.example",
+    "subject": "Refund request after accidental upgrade",
+    "received_at": "2026-11-24T10:44:00Z",
+    "category": "billing-refund",
+    "body": "I meant to compare the Plus plan but accidentally confirmed the annual upgrade. The $240 charge posted today, and we have not used any Plus features. Would you please reverse the upgrade and refund the difference? Our current monthly plan should remain active."
+  }
+]

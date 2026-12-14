@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sample-profile-editing",
+    "title": "Sample guidance: updating a member profile",
+    "url": "sample://knowledge-brain/member-profile-editing",
+    "content": "Local demonstration guidance only: a directory member should sign in to the account that manages the listing, open the business or member profile editor, update the desired fields, and save the changes. If a field is read-only or the public page does not update, contact the platform support team with the profile URL. This sample is not official Brilliant Directories documentation.",
+    "images": []
+  },
+  {
+    "id": "sample-billing-help",
+    "title": "Sample guidance: billing and subscription questions",
+    "url": "sample://knowledge-brain/billing-help",
+    "content": "Local demonstration guidance only: for a subscription charge, first compare the charge date and amount with invoices in the account billing area. For suspected duplicate charges, cancellation, or refund requests, provide the account email, invoice or transaction date, and amount to the billing support team. Refund eligibility depends on the platform's terms and must be confirmed by an authorized person. This sample is not official Brilliant Directories documentation.",
+    "images": []
+  },
+  {
+    "id": "sample-search-and-listings",
+    "title": "Sample guidance: directory listings and search visibility",
+    "url": "sample://knowledge-brain/search-and-listings",
+    "content": "Local demonstration guidance only: after editing a directory listing, confirm that it is published, that required profile fields are complete, and that the search uses the expected location and category. If a published listing is still missing or displays stale information, send support the public listing URL, search terms, and the time the issue was observed. This sample is not official Brilliant Directories documentation.",
+    "images": []
+  }
+]

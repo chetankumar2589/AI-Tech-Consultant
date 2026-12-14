@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scope Agent · SOW Workbench</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212b; background: #f3f6f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 85% 4%, #dcecf4 0, transparent 34rem), #f3f6f8; }
+    main { width: min(1050px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 64px; }
+    .eyebrow { color: #477a76; font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 9px 0 10px; font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -.055em; line-height: 1.03; }
+    .intro { max-width: 700px; margin: 0 0 28px; color: #60707d; font-size: 1.02rem; line-height: 1.65; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    button { padding: 11px 15px; border: 0; border-radius: 10px; background: #216c67; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button.secondary { border: 1px solid #d5dfe3; background: white; color: #28444b; }
+    button:hover { filter: brightness(.96); }
+    button:disabled { opacity: .55; cursor: wait; }
+    .status-line { min-height: 1.3em; margin: 2px 0 15px; color: #60707d; font-size: .9rem; }
+    .card { margin-top: 16px; padding: clamp(18px, 4vw, 28px); border: 1px solid #e1e8eb; border-radius: 18px; background: rgba(255,255,255,.94); box-shadow: 0 18px 50px #1733440c; }
+    .card h2 { margin: 0 0 14px; font-size: 1.18rem; letter-spacing: -.02em; }
+    .hero { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start; }
+    .hero h2 { margin-bottom: 6px; font-size: 1.35rem; }
+    .muted { color: #75838a; font-size: .88rem; }
+    .pill { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; background: #edf5f2; color: #216c67; font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .05em; }
+    .pill.draft { background: #fff3df; color: #8b5a15; }
+    .pill.finalized { background: #e8f0ff; color: #365d96; }
+    .summary { color: #43515a; line-height: 1.7; white-space: pre-wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .scope-item { padding: 17px; border: 1px solid #e4eaec; border-radius: 13px; background: #fbfcfc; }
+    .scope-item h3 { margin: 0 0 6px; font-size: 1rem; }
+    .hours { color: #216c67; font-weight: 750; white-space: nowrap; }
+    .item-head { display: flex; justify-content: space-between; gap: 10px; }
+    .scope-item p { color: #56646c; font-size: .92rem; line-height: 1.55; }
+    ul { padding-left: 20px; color: #56646c; font-size: .9rem; line-height: 1.55; }
+    .tasks { margin-top: 13px; padding-top: 11px; border-top: 1px solid #e6ecee; }
+    .tasks li { margin: 5px 0; }
+    .feature { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #f0f5f6; color: #53636b; font-size: .83rem; line-height: 1.45; }
+    .feature strong { color: #28444b; }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .question { padding: 11px 13px; margin: 8px 0; border-left: 3px solid #d59b49; background: #fffaf1; color: #5e5140; line-height: 1.5; }
+    .approval { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .approval label { display: flex; align-items: flex-start; gap: 10px; max-width: 600px; color: #46575e; line-height: 1.5; cursor: pointer; }
+    .approval input { width: 18px; height: 18px; margin-top: 2px; accent-color: #216c67; }
+    .change { border-left: 3px solid #58978e; padding: 9px 12px; margin: 8px 0; background: #f2f8f6; line-height: 1.5; }
+    .change.removed { border-color: #c97769; background: #fff5f3; }
+    .change-order { border-left: 3px solid #d59b49; padding: 10px 12px; margin: 8px 0; background: #fffaf1; line-height: 1.5; }
+    [hidden] { display: none !important; }
+    footer { margin-top: 24px; color: #859199; font-size: .83rem; text-align: center; }
+    @media (max-width: 560px) { main { padding-top: 32px; } .toolbar button { width: 100%; } .approval button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Three-agent consulting workflow</div>
+    <h1>Scope of Work Workbench</h1>
+    <p class="intro">Turn client conversations into an estimate-backed proposal. The clarifier checks the Knowledge Brain for documented platform capabilities, the estimator builds the effort breakdown, and the proposal writer prepares a draft for human approval.</p>
+    <div class="toolbar">
+      <button id="initial-button">Run meeting 1 · Initial SOW</button>
+      <button id="update-button" class="secondary" disabled>Apply meeting 2 · Follow-up</button>
+      <button id="reload-button" class="secondary">Reload saved SOW</button>
+    </div>
+    <p id="status-line" class="status-line" role="status"></p>
+    <section id="change-card" class="card" hidden></section>
+    <section id="sow-root" hidden></section>
+    <footer>Estimates are preliminary. Finalization is disabled until a human explicitly approves the current SOW.</footer>
+  </main>
+  <script>
+    const initialButton = document.querySelector("#initial-button");
+    const updateButton = document.querySelector("#update-button");
+    const reloadButton = document.querySelector("#reload-button");
+    const statusLine = document.querySelector("#status-line");
+    const sowRoot = document.querySelector("#sow-root");
+    const changeCard = document.querySelector("#change-card");
+    let currentSow = null;
+
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    })[char]);
+
+    async function requestJson(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.detail || `Request failed (${response.status})`);
+      return body;
+    }
+
+    function list(items, renderer = (item) => escapeHtml(item)) {
+      if (!items?.length) return "<li>None recorded.</li>";
+      return items.map((item) => `<li>${renderer(item)}</li>`).join("");
+    }
+
+    function renderSow(sow) {
+      currentSow = sow;
+      updateButton.disabled = false;
+      const statusClass = sow.status === "finalized" ? "finalized" : "draft";
+      const itemsHtml = (sow.scope_items || []).map((item) => `
+        <article class="scope-item">
+          <div class="item-head"><h3>${escapeHtml(item.title)}</h3><span class="hours">${Number(item.estimated_hours).toFixed(1)} h</span></div>
+          <p>${escapeHtml(item.description)}</p>
+          <strong>Acceptance criteria</strong>
+          <ul>${list(item.acceptance_criteria)}</ul>
+          <div class="tasks"><strong>Estimated tasks</strong><ul>${list(item.tasks, (task) => `${escapeHtml(task.title)} — ${Number(task.hours).toFixed(1)} h`)}</ul></div>
+          ${item.feature_check ? `<div class="feature"><strong>Knowledge Brain · ${escapeHtml(item.feature_check.status)}</strong><br>${escapeHtml(item.feature_check.answer || item.feature_check.recommendation)}${item.feature_check.citations?.length ? `<br>Sources: ${item.feature_check.citations.map((citation) => escapeHtml(citation.title)).join("; ")}` : ""}</div>` : ""}
+        </article>`).join("");
+
+      sowRoot.innerHTML = `
+        <section class="card">
+          <div class="hero"><div><div class="muted">${escapeHtml(sow.client_name)} · Version ${sow.version}</div><h2>${escapeHtml(sow.title)}</h2></div><div><span class="pill ${statusClass}">${escapeHtml(sow.status)}</span> <span class="pill">${Number(sow.total_estimated_hours).toFixed(1)} estimated hours</span></div></div>
+          <p class="summary">${escapeHtml(sow.proposal_summary)}</p>
+        </section>
+        <section class="card"><h2>Scope items</h2><div class="grid">${itemsHtml || "<p>No scope items yet.</p>"}</div></section>
+        <section class="card"><h2>Clarifications, assumptions &amp; risks</h2><div class="cols">
+          <div><strong>Questions for the client</strong><ul>${list(sow.clarification_questions)}</ul></div>
+          <div><strong>Assumptions</strong><ul>${list(sow.assumptions)}</ul></div>
+          <div><strong>Risks</strong><ul>${list(sow.risks)}</ul></div>
+        </div></section>
+        <section class="card approval">
+          <label><input id="approval-toggle" type="checkbox" ${sow.human_approved ? "checked" : ""}>
+            <span><strong>Human approval</strong><br>Approve this exact SOW version. Any update resets approval and requires review again.</span></label>
+          <button id="finalize-button" ${sow.human_approved && sow.status !== "finalized" ? "" : "disabled"}>Finalize approved SOW</button>
+        </section>`;
+      sowRoot.hidden = false;
+
+      document.querySelector("#approval-toggle").addEventListener("change", async (event) => {
+        const toggle = event.currentTarget;
+        toggle.disabled = true;
+        try {
+          currentSow = await requestJson("/scope/approve", {
+            method: "POST",
+            body: JSON.stringify({ sow_id: currentSow.sow_id, human_approved: toggle.checked })
+          });
+          renderSow(currentSow);
+          statusLine.textContent = currentSow.human_approved ? "Approval saved for this SOW version." : "Approval withdrawn.";
+        } catch (error) {
+          toggle.checked = !toggle.checked;
+          statusLine.textContent = error.message;
+        }
+      });
+      document.querySelector("#finalize-button").addEventListener("click", async () => {
+        try {
+          currentSow = await requestJson("/scope/finalize", {
+            method: "POST", body: JSON.stringify({ sow_id: currentSow.sow_id })
+          });
+          renderSow(currentSow);
+          statusLine.textContent = "SOW finalized.";
+        } catch (error) { statusLine.textContent = error.message; }
+      });
+    }
+
+    function renderChanges(result) {
+      const renderChange = (item, kind) => `<div class="change ${kind === "removed" ? "removed" : ""}"><strong>${escapeHtml(item.title)}</strong><br>${escapeHtml(item.description || item.after || "")}${item.extra_hours !== undefined ? ` · +${Number(item.extra_hours).toFixed(1)} hours` : ""}</div>`;
+      changeCard.innerHTML = `<h2>Meeting 2 · Scope changes</h2>
+        <div class="cols">
+          <div><strong>Added</strong>${result.added_items.map((item) => renderChange(item, "added")).join("") || "<p class='muted'>None</p>"}</div>
+          <div><strong>Modified</strong>${result.modified_items.map((item) => renderChange(item, "modified")).join("") || "<p class='muted'>None</p>"}</div>
+          <div><strong>Removed</strong>${result.removed_items.map((item) => renderChange(item, "removed")).join("") || "<p class='muted'>None</p>"}</div>
+          <div><strong>Change orders · extra effort</strong>${result.out_of_scope_change_orders.map((item) => `<div class="change-order"><strong>${escapeHtml(item.title)} · +${Number(item.extra_hours).toFixed(1)} h</strong><br>${escapeHtml(item.reason)}</div>`).join("") || "<p class='muted'>None</p>"}</div>
+        </div>`;
+      changeCard.hidden = false;
+    }
+
+    async function runInitial() {
+      initialButton.disabled = updateButton.disabled = true;
+      statusLine.textContent = "Running Agent 1 → Task 1 feature checks → Agent 2 → Agent 3…";
+      changeCard.hidden = true;
+      try {
+        const sow = await requestJson("/scope/initial", {
+          method: "POST", body: JSON.stringify({ transcript_file: "meeting_1.txt" })
+        });
+        renderSow(sow);
+        statusLine.textContent = "Initial draft ready. Review assumptions and clarify open questions before approval.";
+      } catch (error) { statusLine.textContent = error.message; }
+      finally { initialButton.disabled = false; updateButton.disabled = !currentSow; }
+    }
+
+    async function runUpdate() {
+      if (!currentSow) return;
+      initialButton.disabled = updateButton.disabled = true;
+      statusLine.textContent = "Comparing meeting 2 with the saved SOW and recalculating the estimate…";
+      try {
+        const result = await requestJson("/scope/update", {
+          method: "POST",
+          body: JSON.stringify({ existing_scope: currentSow, transcript_file: "meeting_2.txt" })
+        });
+        renderChanges(result);
+        renderSow(result.updated_sow);
+        statusLine.textContent = "Updated draft ready. Prior approval was cleared; review the change order and new total.";
+      } catch (error) { statusLine.textContent = error.message; }
+      finally { initialButton.disabled = false; updateButton.disabled = !currentSow; }
+    }
+
+    async function reloadSow() {
+      try {
+        currentSow = await requestJson("/scope/current");
+        renderSow(currentSow);
+        statusLine.textContent = "Loaded the current saved SOW.";
+      } catch (error) { statusLine.textContent = error.message; }
+    }
+
+    initialButton.addEventListener("click", runInitial);
+    updateButton.addEventListener("click", runUpdate);
+    reloadButton.addEventListener("click", reloadSow);
+    reloadSow();
+  </script>
+</body>
+</html>
